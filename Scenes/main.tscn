@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://52jj16u81k2"]
+
+[ext_resource type="PackedScene" uid="uid://2gwst1i06uuw" path="res://Scenes/vaisseau.tscn" id="1_dqvdu"]
+[ext_resource type="Texture2D" uid="uid://de75gn81d4ht" path="res://Assets/espace.png" id="1_g6d1n"]
+[ext_resource type="Script" path="res://Scenes/Gestionnaire.gd" id="1_p3yv6"]
+[ext_resource type="PackedScene" uid="uid://cmsc5gfyh01l" path="res://Scenes/ground.tscn" id="3_ajb74"]
+[ext_resource type="PackedScene" uid="uid://dyi0qrw5hd35" path="res://Scenes/obstaclespawn.tscn" id="4_g2tls"]
+[ext_resource type="PackedScene" uid="uid://cvs1w4g4fa1mb" path="res://Scenes/interface.tscn" id="6_fq04e"]
+
+[node name="main" type="Node"]
+
+[node name="Gestionnaire" type="Node" parent="."]
+script = ExtResource("1_p3yv6")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_g6d1n")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Ground" parent="." instance=ExtResource("3_ajb74")]
+position = Vector2(1, 156)
+
+[node name="obstaclespawn" parent="." instance=ExtResource("4_g2tls")]
+
+[node name="Vaisseau" parent="." instance=ExtResource("1_dqvdu")]
+
+[node name="Interface" parent="." instance=ExtResource("6_fq04e")]

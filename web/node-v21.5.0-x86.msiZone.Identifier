@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://nodejs.org/en/download/current
+HostUrl=https://nodejs.org/dist/v21.5.0/node-v21.5.0-x86.msi

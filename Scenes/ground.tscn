@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://cmsc5gfyh01l"]
+
+[ext_resource type="Script" path="res://Scenes/ground.gd" id="1_0j7pf"]
+[ext_resource type="Texture2D" uid="uid://47gau62s05wg" path="res://Assets/sol2.png" id="2_ak4hf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u782q"]
+size = Vector2(767.5, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvq6a"]
+size = Vector2(769.5, 12)
+
+[node name="Ground" type="Node2D"]
+script = ExtResource("1_0j7pf")
+
+[node name="Ground1" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground1"]
+texture = ExtResource("2_ak4hf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground1"]
+position = Vector2(-0.75, -48)
+shape = SubResource("RectangleShape2D_u782q")
+
+[node name="Ground2" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground2"]
+position = Vector2(768, 0)
+texture = ExtResource("2_ak4hf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2"]
+position = Vector2(767.25, -48)
+shape = SubResource("RectangleShape2D_wvq6a")
+
+[connection signal="body_entered" from="Ground1" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Ground2" to="." method="_on_body_entered"]

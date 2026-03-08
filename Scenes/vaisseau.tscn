@@ -1,0 +1,66 @@
+[gd_scene load_steps=9 format=3 uid="uid://2gwst1i06uuw"]
+
+[ext_resource type="Texture2D" uid="uid://d3hoi7wkkdfpa" path="res://Assets/vaisseau2.png" id="1_hl5qc"]
+[ext_resource type="Script" path="res://Scenes/vaisseau.gd" id="1_ugk6y"]
+[ext_resource type="Texture2D" uid="uid://xdpqrkpqydwl" path="res://Assets/vaisseau3.png" id="3_6twua"]
+[ext_resource type="Texture2D" uid="uid://chb1swc8jbfrj" path="res://Assets/vaisseau1.png" id="4_t4b7p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pjx5a"]
+size = Vector2(37, 21.5)
+
+[sub_resource type="Animation" id="Animation_kpglb"]
+resource_name = "firecolor"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_6twua"), ExtResource("1_hl5qc"), ExtResource("4_t4b7p")]
+}
+
+[sub_resource type="Animation" id="Animation_5bo8l"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ugkh4"]
+_data = {
+"firecolor": SubResource("Animation_kpglb"),
+"idle": SubResource("Animation_5bo8l")
+}
+
+[node name="Vaisseau" type="CharacterBody2D"]
+position = Vector2(0, -10)
+script = ExtResource("1_ugk6y")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("3_6twua")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, -0.25)
+shape = SubResource("RectangleShape2D_pjx5a")
+one_way_collision_margin = 0.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ugkh4")
+}

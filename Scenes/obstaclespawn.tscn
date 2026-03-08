@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyi0qrw5hd35"]
+
+[ext_resource type="Script" path="res://Scenes/obstaclespawn.gd" id="1_vx6hv"]
+
+[node name="obstaclespawn" type="Node"]
+script = ExtResource("1_vx6hv")
+
+[node name="Temps" type="Timer" parent="."]
+wait_time = 2.0
